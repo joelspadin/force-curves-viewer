@@ -168,7 +168,7 @@ const OptionLabel: React.FC<OptionLabelProps> = ({ option, result }) => {
 };
 
 function inRange(value: number | undefined, range: [number, number] | undefined) {
-    if (!value || !range) {
+    if (value === undefined || !range) {
         return true;
     }
 
@@ -184,7 +184,7 @@ function filterSwitch(option: CurveFile, props: SwitchFilterProps) {
         }
     }
 
-    const bottomOutDistance = Math.round(metadata.bottomOut[0] * 10) / 10;
+    const bottomOutDistance = Number(metadata.bottomOut[0].toFixed(1));
     const bottomOutForce = Math.round(metadata.bottomOut[1]);
 
     if (!inRange(bottomOutForce, props.bottomOutForce)) {
@@ -196,7 +196,7 @@ function filterSwitch(option: CurveFile, props: SwitchFilterProps) {
     }
 
     if (metadata.isTactile) {
-        const tactilePeakDistance = Math.round(metadata.tactileMax[0]);
+        const tactilePeakDistance = Number(metadata.tactileMax[0].toFixed(1));
         const tactilePeakForce = Math.round(metadata.tactileMax[1]);
 
         if (!inRange(tactilePeakForce, props.tactilePeakForce)) {
