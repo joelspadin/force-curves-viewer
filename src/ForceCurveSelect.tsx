@@ -135,6 +135,10 @@ function filterSort(a: CurveOption, b: CurveOption, props: SwitchSortProps) {
     return sign * a.value.localeCompare(b.value);
 }
 
+function roundDistance(value: number) {
+    return Math.round(value * 10) / 10;
+}
+
 interface OptionLabelProps {
     option: CurveFile;
     result?: Fuzzysort.KeyResult<CurveFile>;
@@ -153,12 +157,12 @@ const OptionLabel: React.FC<OptionLabelProps> = ({ option, result }) => {
                     </span>
                     <span className="metadata">
                         Bottom out: {Math.round(option.metadata.bottomOut[1])}g at{' '}
-                        {option.metadata.bottomOut[0].toFixed(1)} mm
+                        {roundDistance(option.metadata.bottomOut[0]).toFixed(1)} mm
                     </span>
                     {option.metadata.isTactile && (
                         <span className="metadata">
                             Peak: {Math.round(option.metadata.tactileMax[1])}g at{' '}
-                            {option.metadata.tactileMax[0].toFixed(1)} mm
+                            {roundDistance(option.metadata.tactileMax[0]).toFixed(1)} mm
                         </span>
                     )}
                 </>
@@ -184,7 +188,7 @@ function filterSwitch(option: CurveFile, props: SwitchFilterProps) {
         }
     }
 
-    const bottomOutDistance = Number(metadata.bottomOut[0].toFixed(1));
+    const bottomOutDistance = roundDistance(metadata.bottomOut[0]);
     const bottomOutForce = Math.round(metadata.bottomOut[1]);
 
     if (!inRange(bottomOutForce, props.bottomOutForce)) {
@@ -196,7 +200,7 @@ function filterSwitch(option: CurveFile, props: SwitchFilterProps) {
     }
 
     if (metadata.isTactile) {
-        const tactilePeakDistance = Number(metadata.tactileMax[0].toFixed(1));
+        const tactilePeakDistance = roundDistance(metadata.tactileMax[0]);
         const tactilePeakForce = Math.round(metadata.tactileMax[1]);
 
         if (!inRange(tactilePeakForce, props.tactilePeakForce)) {
